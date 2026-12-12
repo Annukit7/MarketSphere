@@ -1,0 +1,20 @@
+{
+  "name": "marketsphere",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/web",
+    "services/api"
+  ],
+  "scripts": {
+    "dev": "docker compose up --build -d && echo \"\nMarketSphere is starting...\" && echo \"Website: http://localhost:3001\" && echo \"API: http://localhost:4001/health\" && echo \"AI Docs: http://localhost:8001/docs\"",
+    "build": "npm run build --workspace @marketsphere/api && npm run build --workspace @marketsphere/web",
+    "db:generate": "npm run db:generate --workspace @marketsphere/api",
+    "db:migrate": "npm run db:migrate --workspace @marketsphere/api",
+    "db:seed": "npm run db:seed --workspace @marketsphere/api",
+    "stop": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
